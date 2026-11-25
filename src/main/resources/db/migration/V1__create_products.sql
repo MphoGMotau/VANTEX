@@ -1,0 +1,40 @@
+
+-- CATEGORY
+CREATE TABLE categories(
+
+    id BIGINT GENERATED ALWAYS AS IDENTITY,
+    name VARCHAR(55) NOT NULL UNIQUE,
+    description TEXT,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT pk_categories PRIMARY KEY (id)
+);
+
+-- PRODUCT
+CREATE TABLE products(
+
+    id BIGINT GENERATED ALWAYS AS IDENTITY,
+    name VARCHAR(150) NOT NULL,
+    description TEXT,
+    code VARCHAR(50) NOT NULL UNIQUE,
+    price NUMERIC(10,2) NOT NULL CHECK (price >= 0),
+    active BOOLEAN  NOT NULL DEFAULT TRUE,
+    category_id BIGINT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT pk_products PRIMARY KEY (id),
+    CONSTRAINT  fk_product_category FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE RESTRICT
+);
+
+-- IMAGES
+CREATE TABLE product_images(
+    id BIGINT GENERATED ALWAYS AS IDENTITY,
+    file_name VARCHAR(255) NOT NULL,
+    storage_path VARCHAR(1000) NOT NULL,
+    product_id BIGINT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT pk_productImage PRIMARY KEY(id),
+    CONSTRAINT fk_product_Image FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+)
