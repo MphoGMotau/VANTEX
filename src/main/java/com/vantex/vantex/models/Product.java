@@ -1,10 +1,15 @@
-package com.vantex.vantex.product;
+package com.vantex.vantex.models;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+
+@Getter
+@Setter
 @Entity
 @Table(name = "products")
 public class Product {
@@ -29,7 +34,7 @@ public class Product {
     @Column(name = "active", nullable = false)
     private boolean active = true;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY,  cascade = CascadeType.ALL)
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
@@ -51,63 +56,5 @@ public class Product {
         this.category = category;
     }
 
-    //setters
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public void setPrice(BigDecimal price) {
-        this.price = price;
-    }
-
-    public void setActive(boolean active) {
-        this.active = active;
-    }
-
-    public void setCategory(Category category) {
-        this.category = category;
-    }
-
-    //Getters
-    public String getName() {
-        return name;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public String getCode() {
-        return code;
-    }
-
-    public BigDecimal getPrice() {
-        return price;
-    }
-
-    public boolean isActive() {
-        return active;
-    }
-
-    public Category getCategory() {
-        return category;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public LocalDateTime getUpdatedAt() {
-        return updatedAt;
-    }
 
 }

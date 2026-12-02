@@ -1,8 +1,9 @@
-package com.vantex.vantex.product.controller;
+package com.vantex.vantex.controller;
 
 
-import com.vantex.vantex.product.Product;
-import com.vantex.vantex.product.service.ProductService;
+import com.vantex.vantex.models.Product;
+import com.vantex.vantex.dto.ProductResponseDTO;
+import com.vantex.vantex.service.product.ProductService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,7 +19,7 @@ public class ProductController {
     }
 
     @GetMapping
-    public List<Product>  getAllProducts() {
+    public List<ProductResponseDTO>  getAllProducts() {
         return productService.getAllProducts();
     }
 
