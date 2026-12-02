@@ -1,8 +1,13 @@
 package com.vantex.vantex.dto;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+@Getter
+@Setter
 public class ProductResponseDTO {
 
     private Long id;
@@ -32,43 +37,4 @@ public class ProductResponseDTO {
         this.updatedAt = updatedAt;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public LocalDateTime getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public String getCategoryName() {
-        return categoryName;
-    }
-
-    public Long getCategoryId() {
-        return categoryId;
-    }
-
-    public boolean isActive() {
-        return active;
-    }
-
-    public BigDecimal getPrice() {
-        return price;
-    }
-
-    public String getCode() {
-        return code;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public String getName() {
-        return name;
-    }
 }

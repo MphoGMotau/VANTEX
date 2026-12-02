@@ -13,7 +13,7 @@ public interface IProductService {
     Product getProductByName(String name);
     Product getProductByCode(String code);
 
-    void updateProduct(Product product, Long id);
+    Product updateProduct(Product product, Long id);
     void deleteProduct(Long id);
 
     List<Product> getAllProducts();
